@@ -27,6 +27,12 @@ metadata = metadata.loc[X.index]               # match metadata rows to expressi
 
 print(f"{X.shape[1]} genes, {X.shape[0]} samples") # print the number of genes and samples
 
+# Filter by a cancer type
+CANCER_TYPE = "Breast Cancer"  # example cancer type to filter by
+X = X.loc[metadata["cancer_type"] == CANCER_TYPE]
+metadata = metadata.loc[X.index]
+print(f"{X.shape[1]} genes, {X.shape[0]} samples after filtering for {CANCER_TYPE}") # print the number of genes and samples after filtering
+
 #%% 3. Plot the top 10 most highly expressed genes across samples
 top10 = X.mean().nlargest(10).index 
 sns.boxplot(data=X[top10], fliersize=0.5)
